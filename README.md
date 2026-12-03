@@ -91,5 +91,4 @@ Os dados foram coletados de posts e comentários públicos do Reddit, apenas par
 |---|---|---|
 | <img src="https://github.com/cec1l14.png" width="40"> | Cecília Candeia | [@cec1l14](https://github.com/cec1l14) |
 | <img src="https://github.com/italoosilva.png" width="40"> | Ítalo Silva | [@italoosilva](https://github.com/italoosilva) |
-| <img src="https://github.com/vicktoriasilva.png" width="40"> | Joana Victória | [@vicktoriasilva](https://github.com/vicktoriasilva) |
 | <img src="https://github.com/techteus.png" width="40"> | Matheus Fernandes | [@techteus](https://github.com/techteus) |

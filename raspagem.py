@@ -28,10 +28,10 @@ if cookie:
 # URL 5 (Gay relationships): "https://old.reddit.com/r/gayrelationships/top/?sort=top&t=year"
 # URL 6 (Actual Lesbians - past year): "https://old.reddit.com/r/actuallesbians/top/?sort=top&t=year" 
 
-url_atual = "https://old.reddit.com/r/gayrelationships/top/?sort=top&t=year"
+url_atual = "https://old.reddit.com/r/interracialdating/top/?sort=top&t=year"
 
 # Nome do arquivo customizado para diferenciar da raspagem anterior
-NOME_ARQUIVO_SAIDA = "gayrelationship_pastyear.csv"
+NOME_ARQUIVO_SAIDA = "interracial_relationships_pastyear.csv"
 
 paginas_para_raspar = 40 # aqui tem o maximo de 40, visto que o reddit só deixar fazer o scraping de 1000 posts por vez.
 QTD_COMENTARIOS = 100
