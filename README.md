@@ -2,15 +2,16 @@
 Projeto de análise exploratória de dados da disciplina **Introdução à Ciência de Dados** (Ciência de Dados e Inteligência Artificial, UFPB).
 
 #### Explicação do conjunto de dados
-Os dados por nós obtidos foram retirados de 2830 posts e 222533 comentários, os quais pertencem a cinco subrredits distintos: r/relationships, r/relationship_advice ('all time' e 'past year'), r/interracialdating, r/gayrelationships e r/actuallesbians. Além disso, é válido pontuar que adicionamos as extrações em csv's, os quais estão organizados em 205 colunas ('AutorPost', 'Título', 'Estado/Flair', 'Link', 'Conteúdo', 'AutorCom 1',..., 'AutorCom 100', 'Comentário 1',..., 'Comentário 100'). O notebook acrescenta a coluna 'fonte' (arquivo de origem do post), por isso aparecem 206 colunas ao carregar os dados. Quanto à distribuição de cada dataset individualmente, nota-se:
+Os dados por nós obtidos foram retirados de 2366 posts e 177024 comentários, os quais pertencem a quatro subrredits distintos: r/relationships, r/relationship_advice ('all time' e 'past year'), r/gayrelationships e r/actuallesbians. Além disso, é válido pontuar que adicionamos as extrações em csv's, os quais estão organizados em 205 colunas ('AutorPost', 'Título', 'Estado/Flair', 'Link', 'Conteúdo', 'AutorCom 1',..., 'AutorCom 100', 'Comentário 1',..., 'Comentário 100'). O notebook acrescenta a coluna 'fonte' (arquivo de origem do post), por isso aparecem 206 colunas ao carregar os dados. Quanto à distribuição de cada dataset individualmente, nota-se:
 | Subreddit | Período | Posts | Comentários |
 |---|---|---|---|
 | r/relationships | Todos os tempos | [491] | [46947] |
 | r/relationship_advice | Todos os tempos | [487] | [48347] |
 | r/relationship_advice | Último ano | [462] | [45372] |
-| r/interracialdating | Último ano | [464] | [45509] |
 | r/gayrelationships | Último ano | [472] | [7414] |
 | r/actuallesbians | Último ano | [454] | [28944] |
+
+Inicialmente, o projeto também contava com um conjunto referente ao r/interracialdating. Entretanto, ao conferir os links dos posts, verificou-se que os 464 posts do arquivo pertenciam, na verdade, ao r/relationship_advice, sendo 462 deles idênticos aos do conjunto 'past year' desse subrredit, haja vista que a coleta foi realizada com a URL incorreta. Além disso, uma nova coleta não foi possível, uma vez que o Reddit passou a bloquear o acesso automatizado ao 'old.reddit.com' (erro 403). Assim, optamos por retirar o arquivo do projeto, a fim de evitar a duplicação de posts e a distorção das comparações entre as comunidades.
 #### Explicação do processo de coleta de dados
 Em suma, a coleta foi realizada a partir do web scraping aplicado ao 'old.reddit.com'. A justificava para tal escolha se dá devido à simplicidade com que o site foi construído, haja vista que, por não depender de JavaScript, a extração de dados tradicional se torna possível ([Bernard, 2026](https://roundproxies.com/blog/reddit/)). Assim, para tal, fizemos uso de um script ('raspagem.py'), o qual percorre a listagem "top" do período escolhido, página por página, até o limite de 40 páginas (uma vez que o Reddit restringe a listagem a aproximadamente 1000 publicações). Além disso, urge pontuar que a navegação entre as páginas é realizada a partir do botão de próxima página, configurado na interface do site. 
 
@@ -29,7 +30,8 @@ No tocante à funcionalidade do script, vê-se que esse extrai o autor, título,
 #### Limitações dos dados
 - A coleta usa a listagem "top" de cada período, que favorece posts de sucesso. Os dados não representam a comunidade inteira;
 - Cada post guarda no máximo 100 comentários, os primeiros que aparecem na página. Posts com menos de 100 comentários válidos deixam as últimas colunas vazias;
-- O script não coleta data de publicação nem pontuação (score) dos posts e comentários.
+- O script não coleta data de publicação nem pontuação (score) dos posts e comentários;
+- O r/interracialdating ficou de fora da análise, uma vez que a coleta original continha posts de outro subrredit e uma nova coleta foi bloqueada pelo Reddit.
 
 #### Estrutura do repositório
 ```
@@ -38,7 +40,6 @@ reddit-relationships/
 │   ├── relationships_top_alltime.csv
 │   ├── relationship_advice.csv
 │   ├── relationship_advice_pastyear.csv
-│   ├── interracial_relationships_pastyear.csv
 │   ├── gayrelationship_pastyear.csv
 │   └── actuallesbians_pastyear.csv
 ├── notebooks/
