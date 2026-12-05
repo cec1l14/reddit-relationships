@@ -7,3 +7,6 @@ data/*
 *.csv
 *.env
 notebooks/.ipynb_checkpoints
+
+data_limpo/
+notebooks/perguntas-cecilia.ipynb
