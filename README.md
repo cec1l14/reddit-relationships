@@ -5,11 +5,11 @@ Projeto de análise exploratória de dados da disciplina **Introdução à Ciên
 Os dados por nós obtidos foram retirados de 2366 posts e 177024 comentários, os quais pertencem a quatro subrredits distintos: r/relationships, r/relationship_advice ('all time' e 'past year'), r/gayrelationships e r/actuallesbians. Além disso, é válido pontuar que adicionamos as extrações em csv's, os quais estão organizados em 205 colunas ('AutorPost', 'Título', 'Estado/Flair', 'Link', 'Conteúdo', 'AutorCom 1',..., 'AutorCom 100', 'Comentário 1',..., 'Comentário 100'). O notebook acrescenta a coluna 'fonte' (arquivo de origem do post), por isso aparecem 206 colunas ao carregar os dados. Quanto à distribuição de cada dataset individualmente, nota-se:
 | Subreddit | Período | Posts | Comentários |
 |---|---|---|---|
-| r/relationships | Todos os tempos | [491] | [46947] |
-| r/relationship_advice | Todos os tempos | [487] | [48347] |
-| r/relationship_advice | Último ano | [462] | [45372] |
-| r/gayrelationships | Último ano | [472] | [7414] |
-| r/actuallesbians | Último ano | [454] | [28944] |
+| r/relationships | Todos os tempos | 491 | 46947 |
+| r/relationship_advice | Todos os tempos | 487 | 48347 |
+| r/relationship_advice | Último ano | 462 | 45372 |
+| r/gayrelationships | Último ano | 472 | 7414 |
+| r/actuallesbians | Último ano | 454 | 28944 |
 
 Inicialmente, o projeto também contava com um conjunto referente ao r/interracialdating. Entretanto, ao conferir os links dos posts, verificou-se que os 464 posts do arquivo pertenciam, na verdade, ao r/relationship_advice, sendo 462 deles idênticos aos do conjunto 'past year' desse subrredit, haja vista que a coleta foi realizada com a URL incorreta. Além disso, uma nova coleta não foi possível, uma vez que o Reddit passou a bloquear o acesso automatizado ao 'old.reddit.com' (erro 403). Assim, optamos por retirar o arquivo do projeto, a fim de evitar a duplicação de posts e a distorção das comparações entre as comunidades.
 #### Explicação do processo de coleta de dados
@@ -28,41 +28,52 @@ No tocante à funcionalidade do script, vê-se que esse extrai o autor, título,
 | `AutorCom N` | Autor do N-ésimo comentário (N de 1 a 100) | `outro_usuario` |
 | `Comentário N` | Texto do N-ésimo comentário (N de 1 a 100) | `Pergunte à sua mãe se ela pode mudar sua genética...` |
 #### Limitações dos dados
-- A coleta usa a listagem "top" de cada período, que favorece posts de sucesso. Os dados não representam a comunidade inteira;
-- Cada post guarda no máximo 100 comentários, os primeiros que aparecem na página. Posts com menos de 100 comentários válidos deixam as últimas colunas vazias;
-- O script não coleta data de publicação nem pontuação (score) dos posts e comentários;
-- O r/interracialdating ficou de fora da análise, uma vez que a coleta original continha posts de outro subrredit e uma nova coleta foi bloqueada pelo Reddit.
+- **Amostra:** apenas posts da listagem "top", que não representam a comunidade inteira.
+- **Coleta:** máximo de 100 comentários por post, sem data de publicação nem pontuação.
+- **Comunidades:** o r/interracialdating foi retirado por erro na coleta e bloqueio do Reddit.
+- **Idade e gênero:** extraídos só dos títulos no padrão adotado ("M" e "F"), o que abrange 69,3% dos posts de conselho.
+- **Temas:** identificados por palavras-chave em inglês, sem considerar o contexto.
+- **r/actuallesbians:** mais de 60% dos posts sem texto e textos curtos, o que dificulta a comparação.
 
 #### Estrutura do repositório
 ```
 reddit-relationships/
-├── data/                                      
+├── data/                      
 │   ├── relationships_top_alltime.csv
 │   ├── relationship_advice.csv
 │   ├── relationship_advice_pastyear.csv
 │   ├── gayrelationship_pastyear.csv
 │   └── actuallesbians_pastyear.csv
+├── data_limpo/                
+│   ├── posts.csv
+│   └── comentarios.csv
+├── docs/                      
+├── figures/                   
 ├── notebooks/
-│   ├── relationships.ipynb                    
-│   ├── limpeza.ipynb                          
-│   └── analise.ipynb                          
-├── .env                                       
+│   ├── leitura.ipynb
+│   ├── limpeza.ipynb
+│   └── relatorio-final.ipynb
+├── src/
+│   └── raspagem.py
+├── .env                       
 ├── .gitignore
 ├── LICENSE
-├── raspagem.py                               
-├── requirements.txt                           
+├── requirements.txt
 └── README.md
 ```
 
 | Item | Descrição |
 |---|---|
-| `raspagem.py` | Script de coleta (web scraping do old.reddit.com) |
-| `notebooks/relationships.ipynb` | Carregamento e verificação da qualidade dos dados |
-| `notebooks/limpeza.ipynb` | Limpeza dos dados (em construção) |
-| `notebooks/analise.ipynb` | Análise dos dados (em construção) |
-| `data/` | CSVs coletados (não versionados; ver link do Google Drive) |
+| `src/raspagem.py` | Script de coleta (web scraping do old.reddit.com) |
+| `notebooks/leitura.ipynb` | Carregamento e verificação da qualidade dos dados |
+| `notebooks/limpeza.ipynb` | Limpeza e pré-processamento dos dados |
+| `notebooks/relatorio-final.ipynb` | Relatório final de análise |
+| `data/` | CSVs coletados (ver link do Google Drive) |
+| `data_limpo/` | Tabelas limpas e anonimizadas |
+| `docs/` | Documentos do projeto |
+| `figures/` | Gráficos do relatório exportados em PNG, para os slides |
 | `requirements.txt` | Bibliotecas necessárias |
-| `.env` | Cookie de acesso (não versionado; cada pessoa cria o seu) |
+| `.env` | Cookie de acesso e *salt* da anonimização (cada pessoa cria o seu arquivo) |
 
 #### Como reproduzir
 1. Crie e ative um ambiente virtual e instale as [bibliotecas](requirements.txt):
@@ -71,12 +82,19 @@ python -m venv .venv
 .venv\Scripts\activate
 python -m pip install -r requirements.txt
 ```
-2. Crie um arquivo `.env` na raiz com o cookie da sua sessão do Reddit:
+2. Crie um arquivo `.env` na raiz com o cookie da sua sessão do Reddit e o *salt* usado na anonimização (o mesmo para todo o grupo):
 ```
-REDDIT_COOKIE=cole_aqui_o_cookie
+REDDIT_COOKIE='cole_aqui_o_cookie'
+HASH_SALT=cole_aqui_o_salt
 ```
-Se as requisições derem erro, troque o cookie por um novo. Depois, edite no `raspagem.py` a URL do subrredit (`url_atual`) e o nome do arquivo de saída (`NOME_ARQUIVO_SAIDA`) e rode `python raspagem.py`. A coleta de cada subrredit leva dezenas de minutos por causa das pausas entre as requisições.
+3. Baixe os CSVs pelo link do Google Drive e coloque-os na pasta `data/`.
+4. Execute o `notebooks/relatorio-final.ipynb` (*Run All*).
 
+Para refazer a coleta, edite em `src/raspagem.py` a URL do subreddit (`url_atual`) e o nome do arquivo de saída (`NOME_ARQUIVO_SAIDA`), rode o comando abaixo na raiz do projeto e mova o CSV gerado para `data/`:
+```bash
+python src/raspagem.py
+```
+A coleta de cada subreddit leva dezenas de minutos por causa das pausas entre as requisições. Atualmente, o Reddit tem bloqueado esse tipo de acesso (erro 403).
 
 #### Link do Google Drive
  [Dados do projeto](https://drive.google.com/drive/u/4/folders/1jatpj7-MGdezqWZKNTkjlBcMaB7bKh6o?hl=pt-br)
