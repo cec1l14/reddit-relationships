@@ -1,4 +1,4 @@
-# Relationships on Reddit
+# Relacionamentos no Reddit
 Projeto de análise exploratória de dados da disciplina **Introdução à Ciência de Dados** (Ciência de Dados e Inteligência Artificial, UFPB).
 
 #### Explicação do conjunto de dados
