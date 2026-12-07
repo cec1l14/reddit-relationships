@@ -28,12 +28,14 @@ No tocante à funcionalidade do script, vê-se que esse extrai o autor, título,
 | `AutorCom N` | Autor do N-ésimo comentário (N de 1 a 100) | `outro_usuario` |
 | `Comentário N` | Texto do N-ésimo comentário (N de 1 a 100) | `Pergunte à sua mãe se ela pode mudar sua genética...` |
 #### Limitações dos dados
-- **Amostra:** apenas posts da listagem "top", que não representam a comunidade inteira.
-- **Coleta:** máximo de 100 comentários por post, sem data de publicação nem pontuação.
-- **Comunidades:** o r/interracialdating foi retirado por erro na coleta e bloqueio do Reddit.
-- **Idade e gênero:** extraídos só dos títulos no padrão adotado ("M" e "F"), o que abrange 69,3% dos posts de conselho.
-- **Temas:** identificados por palavras-chave em inglês, sem considerar o contexto.
-- **r/actuallesbians:** mais de 60% dos posts sem texto e textos curtos, o que dificulta a comparação.
+- Amostra: apenas posts da listagem "top", que não representam a comunidade inteira.
+- Coleta: máximo de 100 comentários por post, sem data de publicação nem pontuação; os comentários do próprio autor do post, que não conseguimos separar, também entram na contagem.
+Comunidades: o r/interracialdating foi retirado por erro na coleta e bloqueio do Reddit.
+- Idade e gênero: extraídos só dos títulos no padrão adotado ("M" e "F"), o que abrange 69,3% dos posts de conselho; os autores que não informam esses dados podem ter um perfil distinto.
+- Temas e conselhos: identificados por palavras-chave em inglês, sem considerar o contexto; uma expressão como "leave him" pode aparecer em frases que não são conselhos.
+r/actuallesbians: mais de 60% dos posts sem texto e textos curtos, o que dificulta a comparação.
+- Regressão linear: o limite de 100 comentários faz muitos posts se concentrarem nesse valor e comprime os mais altos, de modo que a reta ultrapassa esse teto nos posts muito longos e tende a subestimar a inclinação real.
+- Agrupamento: a silhouette média da solução k=3 foi baixa (0,137), indicando grupos pouco separados; os resultados dependem do número de grupos e das variáveis escolhidas e, como dez das treze variáveis são temas binários, a presença de certos temas pode influenciar a formação dos grupos. Por isso, tratamos os agrupamentos como perfis exploratórios desta amostra, não como tipos definitivos de post.
 
 #### Estrutura do repositório
 ```
