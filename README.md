@@ -32,7 +32,7 @@ No tocante à funcionalidade do script, vê-se que esse extrai o autor, título,
 - Coleta: máximo de 100 comentários por post, sem data de publicação nem pontuação; os comentários do próprio autor do post, que não conseguimos separar, também entram na contagem.
 - Comunidades: o r/interracialdating foi retirado por erro na coleta e bloqueio do Reddit.
 - Idade e gênero: extraídos só dos títulos no padrão adotado ("M" e "F"), o que abrange 69,3% dos posts de conselho; os autores que não informam esses dados podem ter um perfil distinto.
-- Temas e conselhos: identificados por palavras-chave em inglês, sem considerar o contexto; uma expressão como "leave him" pode aparecer em frases que não são conselhos.
+- Temas e conselhos: identificados por palavras-chave em inglês, sem considerar o contexto; uma expressão como "leave him" pode aparecer em frases que não são conselhos. Os resultados dos conselhos são sensíveis às expressões escolhidas (seção 4.3.3 do relatório), e não houve validação manual de uma amostra.
 - r/actuallesbians: mais de 60% dos posts sem texto e textos curtos, o que dificulta a comparação.
 - Limite de comentários: o teto de 100 comentários por post faz mais da metade dos posts com texto chegar a esse valor, o que comprime as médias e dificulta comparar as faixas de tamanho e de sentimento.
 - Agrupamento: a silhouette média da solução k=3 foi baixa (0,137), indicando grupos pouco separados; os resultados dependem do número de grupos e das variáveis escolhidas e, como dez das treze variáveis são temas binários, a presença de certos temas pode influenciar a formação dos grupos. Por isso, tratamos os agrupamentos como perfis exploratórios desta amostra, não como tipos definitivos de post.
