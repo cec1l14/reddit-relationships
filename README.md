@@ -2,7 +2,7 @@
 Projeto de análise exploratória de dados da disciplina **Introdução à Ciência de Dados** (Ciência de Dados e Inteligência Artificial, UFPB).
 
 #### Explicação do conjunto de dados
-Os dados por nós obtidos foram retirados de 2366 posts e 177024 comentários, os quais pertencem a quatro subrredits distintos: r/relationships, r/relationship_advice ('all time' e 'past year'), r/gayrelationships e r/actuallesbians. Além disso, é válido pontuar que adicionamos as extrações em csv's, os quais estão organizados em 205 colunas ('AutorPost', 'Título', 'Estado/Flair', 'Link', 'Conteúdo', 'AutorCom 1',..., 'AutorCom 100', 'Comentário 1',..., 'Comentário 100'). O notebook acrescenta a coluna 'fonte' (arquivo de origem do post), por isso aparecem 206 colunas ao carregar os dados. Quanto à distribuição de cada dataset individualmente, nota-se:
+Os dados por nós obtidos foram retirados de 2366 posts e 177024 comentários, os quais pertencem a quatro subreddits distintos: r/relationships, r/relationship_advice ('all time' e 'past year'), r/gayrelationships e r/actuallesbians. Além disso, é válido pontuar que adicionamos as extrações em csv's, os quais estão organizados em 205 colunas ('AutorPost', 'Título', 'Estado/Flair', 'Link', 'Conteúdo', 'AutorCom 1',..., 'AutorCom 100', 'Comentário 1',..., 'Comentário 100'). O notebook acrescenta a coluna 'fonte' (arquivo de origem do post), por isso aparecem 206 colunas ao carregar os dados. Quanto à distribuição de cada dataset individualmente, nota-se:
 | Subreddit | Período | Posts | Comentários |
 |---|---|---|---|
 | r/relationships | Todos os tempos | 491 | 46947 |
@@ -11,9 +11,9 @@ Os dados por nós obtidos foram retirados de 2366 posts e 177024 comentários, o
 | r/gayrelationships | Último ano | 472 | 7414 |
 | r/actuallesbians | Último ano | 454 | 28944 |
 
-Inicialmente, o projeto também contava com um conjunto referente ao r/interracialdating. Entretanto, ao conferir os links dos posts, verificou-se que os 464 posts do arquivo pertenciam, na verdade, ao r/relationship_advice, sendo 462 deles idênticos aos do conjunto 'past year' desse subrredit, haja vista que a coleta foi realizada com a URL incorreta. Além disso, uma nova coleta não foi possível, uma vez que o Reddit passou a bloquear o acesso automatizado ao 'old.reddit.com' (erro 403). Assim, optamos por retirar o arquivo do projeto, a fim de evitar a duplicação de posts e a distorção das comparações entre as comunidades.
+Inicialmente, o projeto também contava com um conjunto referente ao r/interracialdating. Entretanto, ao conferir os links dos posts, verificou-se que os 464 posts do arquivo pertenciam, na verdade, ao r/relationship_advice, sendo 462 deles idênticos aos do conjunto 'past year' desse subreddit, haja vista que a coleta foi realizada com a URL incorreta. Além disso, uma nova coleta não foi possível, uma vez que o Reddit passou a bloquear o acesso automatizado ao 'old.reddit.com' (erro 403). Assim, optamos por retirar o arquivo do projeto, a fim de evitar a duplicação de posts e a distorção das comparações entre as comunidades.
 #### Explicação do processo de coleta de dados
-Em suma, a coleta foi realizada a partir do web scraping aplicado ao 'old.reddit.com'. A justificava para tal escolha se dá devido à simplicidade com que o site foi construído, haja vista que, por não depender de JavaScript, a extração de dados tradicional se torna possível ([Bernard, 2026](https://roundproxies.com/blog/reddit/)). Assim, para tal, fizemos uso de um script ('raspagem.py'), o qual percorre a listagem "top" do período escolhido, página por página, até o limite de 40 páginas (uma vez que o Reddit restringe a listagem a aproximadamente 1000 publicações). Além disso, urge pontuar que a navegação entre as páginas é realizada a partir do botão de próxima página, configurado na interface do site. 
+Em suma, a coleta foi realizada a partir do web scraping aplicado ao 'old.reddit.com'. A justificativa para tal escolha se dá devido à simplicidade com que o site foi construído, haja vista que, por não depender de JavaScript, a extração de dados tradicional se torna possível ([Bernard, 2026](https://roundproxies.com/blog/reddit/)). Assim, para tal, fizemos uso de um script ('raspagem.py'), o qual percorre a listagem "top" do período escolhido, página por página, até o limite de 40 páginas (uma vez que o Reddit restringe a listagem a aproximadamente 1000 publicações). Além disso, urge pontuar que a navegação entre as páginas é realizada a partir do botão de próxima página, configurado na interface do site. 
 
 No tocante à funcionalidade do script, vê-se que esse extrai o autor, título, flair e o endereço, para, em seguida, acessar a página do post para obter o texto e os comentários. Além disso, foram descartados os comentários do usuário 'AutoModerator' e aqueles marcados como '[deleted]' ou '[removed]'. Quanto às quebras de linhas, estas foram substituídas por '|', enquanto os valores ausentes foram preenchidos com 'Desconhecido', 'Sem Estado/Flair' e 'Post sem texto (Link ou Imagem)'. 
 
@@ -30,11 +30,11 @@ No tocante à funcionalidade do script, vê-se que esse extrai o autor, título,
 #### Limitações dos dados
 - Amostra: apenas posts da listagem "top", que não representam a comunidade inteira.
 - Coleta: máximo de 100 comentários por post, sem data de publicação nem pontuação; os comentários do próprio autor do post, que não conseguimos separar, também entram na contagem.
-Comunidades: o r/interracialdating foi retirado por erro na coleta e bloqueio do Reddit.
+- Comunidades: o r/interracialdating foi retirado por erro na coleta e bloqueio do Reddit.
 - Idade e gênero: extraídos só dos títulos no padrão adotado ("M" e "F"), o que abrange 69,3% dos posts de conselho; os autores que não informam esses dados podem ter um perfil distinto.
 - Temas e conselhos: identificados por palavras-chave em inglês, sem considerar o contexto; uma expressão como "leave him" pode aparecer em frases que não são conselhos.
-r/actuallesbians: mais de 60% dos posts sem texto e textos curtos, o que dificulta a comparação.
-- Regressão linear: o limite de 100 comentários faz muitos posts se concentrarem nesse valor e comprime os mais altos, de modo que a reta ultrapassa esse teto nos posts muito longos e tende a subestimar a inclinação real.
+- r/actuallesbians: mais de 60% dos posts sem texto e textos curtos, o que dificulta a comparação.
+- Limite de comentários: o teto de 100 comentários por post faz mais da metade dos posts com texto chegar a esse valor, o que comprime as médias e dificulta comparar as faixas de tamanho e de sentimento.
 - Agrupamento: a silhouette média da solução k=3 foi baixa (0,137), indicando grupos pouco separados; os resultados dependem do número de grupos e das variáveis escolhidas e, como dez das treze variáveis são temas binários, a presença de certos temas pode influenciar a formação dos grupos. Por isso, tratamos os agrupamentos como perfis exploratórios desta amostra, não como tipos definitivos de post.
 
 #### Estrutura do repositório
